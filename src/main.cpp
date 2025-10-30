@@ -2,16 +2,22 @@
 #include <stb_image.h>
 
 #include "engine.hpp"
+#include <iostream>
 
 bool debug_mode = true;
 bool wireframe_mode = true;
 
 int main() {
-    EngineCore engine;
-    if (!engine.initialize()) return EXIT_FAILURE;
-    if (!engine.run()) return EXIT_FAILURE;
-    engine.shutdown();
-    return EXIT_SUCCESS;
+    obj_ptr<Object> object = make_obj<Object>("hello");
+    auto random_object = Object::instantiate(object);
+
+    std::cout << random_object->name << "\n";
+
+    // EngineCore engine;
+    // if (!engine.initialize()) return EXIT_FAILURE;
+    // if (!engine.run()) return EXIT_FAILURE;
+    // engine.shutdown();
+    // return EXIT_SUCCESS;
 }
 
 // bool wireframe_mode = false;

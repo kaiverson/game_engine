@@ -3,7 +3,7 @@
 
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-#include "components/transform_component.hpp"
+#include "components/transform.hpp"
 #include "components/camera_component.hpp"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);

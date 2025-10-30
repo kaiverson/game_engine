@@ -12,14 +12,14 @@ enum MaterialPreset {
 
 class MaterialBuilder {
 private:
-    std::shared_ptr<Material> material = nullptr;
-    std::shared_ptr<Shader> shader = nullptr;
+    Material* material = nullptr;
+    Shader* shader = nullptr;
 
 public:
     explicit MaterialBuilder(const std::shared_ptr<Material> material) : material(material) {}
 
     MaterialBuilder &with_preset(MaterialPreset preset = MaterialPreset::Simple) {
-        material = std::make_shared<Material>();
+        material = Material();
         auto base_map_texture = std::make_shared<Texture>("src/objects/dragon/Material_baseColor.png");
         auto metallic_map_texture = std::make_shared<Texture>("src/objects/dragon/Material_normal.png");
         auto normal_map_texture = std::make_shared<Texture>("src/objects/dragon/Material_normal.png");
@@ -27,18 +27,18 @@ public:
         
         switch (preset) {
             case MaterialPreset::Simple:
-                shader = std::make_shared<Shader>("src/shaders/simple");
-                material->set_shader(shader);
-                material->set_uniform("material.base_color", glm::vec3(1.0, 1.0, 1.0));
+                shader = Shader("src/shaders/simple");
+                material->set_shader(&shader);
+                material->set_vector("material.base_color", glm::vec3(1.0, 1.0, 1.0));
                 break;
             case MaterialPreset::URP:
                 shader = std::make_shared<Shader>("src/shaders/urp");
-                material->set_shader(shader);
-                material->set_uniform("material.base_map", base_map_texture);
+                material->set_shader(&shader);
+                material->set_texture("material.base_map", base_map_texture);
                 // material->set_uniform("material.metallic_map", metallic_map_texture);
                 // material->set_uniform("material.base_color", glm::vec3(1.0, 0, 1.0));
                 // material->set_uniform("material.normal_map", normal_map_texture);
-                material->set_uniform("material.smoothness", smoothness);
+                material->set_float("material.smoothness", smoothness);
                 break;
             // case MaterialPreset::Skybox:
             //     shader = std::make_shared<Shader>("src/shaders/skybox");

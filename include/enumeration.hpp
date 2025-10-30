@@ -1,0 +1,5 @@
+#ifndef ENUMERATION_HPP
+#define ENUMERATION_HPP
+
+
+#endif /* ENUMERATION_HPP */

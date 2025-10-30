@@ -50,11 +50,13 @@ public:
                     FOVAxis fov_axis = FOVAxis::Vertical,
                     float field_of_view = 45.0f,
                     glm::vec2 clipping_planes = glm::vec2(0.1f, 100.0f),
-                    glm::vec4 viewport_rect = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f))
+                    glm::vec4 viewport_rect = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f), 
+                    ctor_key key
+                )
         : clear_flags(clear_flags), skybox(skybox), background(background), 
           culling_mask(culling_mask), projection(projection), fov_axis(fov_axis), 
           field_of_view(field_of_view), clipping_planes(clipping_planes), 
-          viewport_rect(viewport_rect) {}
+          viewport_rect(viewport_rect), Component("Camera Component", key) {}
 
     glm::mat4 get_view_matrix(const glm::vec3& position, const glm::vec3& front, const glm::vec3& up) const {
         return glm::lookAt(position, position + front, up);
@@ -107,7 +109,7 @@ public:
                    static_cast<GLint>(viewport_rect.w * config.screen_width));
     }
 
-    void update(GameObject& game_object, const float delta_time) override {
+    void update(obj_ptr<GameObject> game_object, const float delta_time) override {
         
     }
 

@@ -13,13 +13,13 @@
 
 class RenderMeshComponent : public Component {
 private: 
-    std::shared_ptr<Mesh> mesh;
-    std::vector<std::shared_ptr<Material>> materials;
+    obj_ptr<Mesh> mesh;
+    std::vector<obj_ptr<Material>> materials;
     std::shared_ptr<TransformComponent> transform_component;
     glm::mat4 cached_transform;
 
 public:
-    explicit RenderMeshComponent(std::shared_ptr<Mesh> mesh) {
+    explicit RenderMeshComponent(obj_ptr<Mesh> mesh, ctor_key key) : Component("Render Mesh Component", key) {
         set_mesh(mesh);
 
         BoundingBox bb = mesh->get_bounding_box();
@@ -28,12 +28,12 @@ public:
         std::cout << "Render Mesh Component: " << c.x << " " << c.y << " " << c.z << "\n";
     }
 
-    void set_mesh(std::shared_ptr<Mesh> mesh) {
+    void set_mesh(obj_ptr<Mesh> mesh) {
         this->mesh = mesh;
         materials.resize(mesh ? mesh->get_submesh_count() : 0, nullptr);
     }
     
-    bool set_material(size_t submesh_index, std::shared_ptr<Material> material) {        
+    bool set_material(size_t submesh_index, obj_ptr<Material> material) {        
         if (submesh_index >= materials.size()) {
             std::cerr << "submesh index out of range\n";
             return false;
@@ -50,18 +50,18 @@ public:
             
         // if (current_transform != cached_transform) {
             for (auto &material : materials) {
-                if (material) material->set_uniform("transform", current_transform);
+                if (material) material->set_matrix("transform", current_transform);
             }
             // cached_transform = current_transform;
         // }
 
         for (auto &material : materials) {
-            material->set_uniform("projection", projection);
-            material->set_uniform("view", view);
+            material->set_matrix("projection", projection);
+            material->set_matrix("view", view);
 
-            material->set_uniform("light.ambient", light_properties.ambient);
-            material->set_uniform("light.diffuse", light_properties.diffuse);
-            material->set_uniform("light.direction", light_properties.direction);
+            material->set_vector("light.ambient", light_properties.ambient);
+            material->set_vector("light.diffuse", light_properties.diffuse);
+            material->set_vector("light.direction", light_properties.direction);
         }
 
         bool success;
@@ -70,7 +70,7 @@ public:
         if (!success) std::cout << "rmc: Mesh not bound!!!\n";
         for (size_t i = 0; i < mesh->get_submesh_count(); ++i) {
             if (i < materials.size() && materials[i]) {
-                materials.at(i)->apply();
+                materials[i]->apply();
                 success = mesh->draw_submesh(i);
                 if (!success) std::cout << "Submesh " << i << " not drawn\n";
             }
@@ -101,7 +101,7 @@ public:
                 ImGui::Separator();
                 ImGui::Text("Material %zu", i);
 
-                material->draw_uniforms_gui();
+                // material->draw_uniforms_gui();
             } else {
                 ImGui::Text("Material %zu: None", i);
             }

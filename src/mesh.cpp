@@ -1,10 +1,7 @@
 #include "mesh.hpp"
 
-Mesh::Mesh() {}
+Mesh::Mesh(std::string name, ctor_key key) : Object(name, key) {}
 
-std::string Mesh::get_name() {
-    return name;
-}
 
 void Mesh::set_vertices(const std::vector<Vertex> &vertices) {
     this->vertices = vertices;
